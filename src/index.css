@@ -48,7 +48,9 @@ h2 { font-weight: 800; font-stretch: 80%; line-height: 0.95; letter-spacing: -0.
 .header a { text-decoration: none; }
 .header :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.logo { font-size: 2.1rem; font-weight: 800; font-stretch: 78%; letter-spacing: -0.01em; line-height: 1; padding-top: 5px; color: var(--blue); white-space: nowrap; }
+.logo { flex: none; }
+.logo img { height: 54px; width: auto; transition: height 0.45s var(--ease); }
+.raised .logo img { height: 46px; }
 .header nav { display: flex; gap: 2px; margin-right: auto; }
 .link { display: flex; align-items: center; gap: 4px; min-height: 44px; padding: 2px 14px 0; border-radius: 12px; font-size: 1.05rem; font-weight: 500; transition: background 0.2s, color 0.2s; }
 .link .icon { width: 16px; height: 16px; transition: rotate 0.3s var(--ease); }

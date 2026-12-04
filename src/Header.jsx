@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { contact, sections } from './content'
+import logo from './assets/logo.webp'
+import { contact, file, sections } from './content'
 import { brochures, movies, oppo, paintings, social, villas } from './designs'
 
 const work = [
@@ -47,7 +48,7 @@ export default function Header() {
   return (
     <header className={`header${raised ? ' raised' : ''}${open ? ' is-open' : ''}`} onKeyDown={(e) => e.key === 'Escape' && close()}>
       <div className="header-row" onClick={(e) => e.target.closest('a') && close()}>
-        <a className="logo" href="#top">Vetrivel M</a>
+        <a className="logo" href="#top"><img src={logo} alt="Vetrivel M" width="323" height="200" /></a>
         <nav id="menu" aria-label="Main">
           {sections.map(([id, name]) =>
             id === 'work' ? (
@@ -72,7 +73,7 @@ export default function Header() {
                   <div>
                     {work.map((w) => (
                       <a key={w.href} href={w.href}>
-                        <img src={`/work/${w.pic.id}-s.webp`} alt="" width="56" height="56" />
+                        <img src={file(`work/${w.pic.id}-s.webp`)} alt="" width="56" height="56" />
                         <span><b>{w.name}</b>{w.note}</span>
                       </a>
                     ))}

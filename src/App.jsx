@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import about from './assets/about.webp'
 import portrait from './assets/portrait.webp'
-import { contact, formats, jobs, sections, tools } from './content'
+import { contact, file, formats, jobs, sections, tools } from './content'
 import Header from './Header'
 import Work from './Work'
 import { banners, movies, oppo, paintings, posters, social } from './designs'
@@ -30,7 +30,7 @@ function Strip() {
   return (
     <div className="strip" aria-hidden="true">
       <div>
-        {strip.map((p) => <img key={p.id} src={`/work/${p.id}-s.webp`} alt="" width={p.w} height={p.h} />)}
+        {strip.map((p) => <img key={p.id} src={file(`work/${p.id}-s.webp`)} alt="" width={p.w} height={p.h} />)}
       </div>
     </div>
   )
@@ -200,7 +200,7 @@ function Contact() {
         {links.map((l) => (
           <li key={l.logo}>
             <a href={l.href} {...(l.web && { target: '_blank', rel: 'noreferrer' })}>
-              <img src={`/logos/${l.logo}.svg`} alt="" width="52" height="52" />
+              <img src={file(`logos/${l.logo}.svg`)} alt="" width="52" height="52" />
               <span><b>{l.name}</b>{l.text}</span>
             </a>
           </li>

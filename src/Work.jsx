@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { file } from './content'
 import { banners, brochures, movies, oppo, paintings, posters, social, villas } from './designs'
 
 function Piece({ list, index, open }) {
   const p = list[index]
   return (
     <button className="piece" style={{ '--ratio': p.w / p.h }} onClick={() => open(list, index)} aria-label={`Enlarge ${p.title}`}>
-      <img src={`/work/${p.id}-s.webp`} alt={p.title} width={p.w} height={p.h} loading="lazy" />
+      <img src={file(`work/${p.id}-s.webp`)} alt={p.title} width={p.w} height={p.h} loading="lazy" />
     </button>
   )
 }
@@ -35,7 +36,7 @@ function Viewer({ view, setView }) {
     >
       {p && (
         <>
-          <img key={p.id} src={`/work/${p.id}.webp`} alt={p.title} width={p.w} height={p.h} />
+          <img key={p.id} src={file(`work/${p.id}.webp`)} alt={p.title} width={p.w} height={p.h} />
           <div className="viewer-bar">
             <p aria-live="polite">{p.title}</p>
             <button onClick={() => step(-1)}>Previous</button>
@@ -76,7 +77,7 @@ function Oppo({ open }) {
               aria-label={`Enlarge ${p.title}`}
               onClick={() => (d === 0 ? open(oppo, i) : go(i))}
             >
-              <img src={`/work/${p.id}-s.webp`} alt="" width={p.w} height={p.h} loading="lazy" />
+              <img src={file(`work/${p.id}-s.webp`)} alt="" width={p.w} height={p.h} loading="lazy" />
             </button>
           )
         })}
@@ -121,7 +122,7 @@ function Paintings({ open }) {
         <div role="group" aria-label="Choose a painting">
           {paintings.map((p, n) => (
             <button key={p.id} aria-pressed={n === i} aria-label={p.title} onClick={() => setI(n)}>
-              <img src={`/work/${p.id}-s.webp`} alt="" width="200" height="200" loading="lazy" />
+              <img src={file(`work/${p.id}-s.webp`)} alt="" width="200" height="200" loading="lazy" />
             </button>
           ))}
         </div>

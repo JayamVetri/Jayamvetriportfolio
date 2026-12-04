@@ -1,12 +1,15 @@
 // Contact details, jobs and tools. The designs are listed in designs.js.
 
+// Address of a file in the public folder
+export const file = (path) => import.meta.env.BASE_URL + path
+
 export const contact = {
   phone: '63696 62778',
   tel: '+916369662778',
   email: 'jayamrock100@gmail.com',
   linkedin: 'https://www.linkedin.com/in/m-vetrivel-4a35521b8',
   instagram: 'https://www.instagram.com/vetrii_official',
-  resume: '/Vetrivel-M-Resume.pdf',
+  resume: file('Vetrivel-M-Resume.pdf'),
 }
 
 export const formats = [
