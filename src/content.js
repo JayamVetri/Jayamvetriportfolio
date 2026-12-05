@@ -58,5 +58,4 @@ export const sections = [
   ['work', 'Work'],
   ['experience', 'Experience'],
   ['tools', 'Tools'],
-  ['education', 'Education'],
 ]

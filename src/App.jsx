@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
-import about from './assets/about.webp'
-import portrait from './assets/portrait.webp'
+import about from './assets/about.png'
+import portrait from './assets/portrait.png'
 import { contact, file, formats, jobs, sections, tools } from './content'
 import Header from './Header'
 import Work from './Work'
@@ -13,7 +13,7 @@ function Hero() {
   return (
     <section className="hero" id="top">
       <h1 aria-label="Vetrivel">{letters('Vetrivel')}</h1>
-      <img className="hero-photo" src={portrait} width="627" height="969" alt="Vetrivel, smiling with arms crossed" fetchPriority="high" />
+      <img className="hero-photo" src={portrait} width="941" height="1672" alt="Vetrivel in a blue blazer and white shirt" fetchPriority="high" />
       <div className="hero-copy">
         <p>Graphic designer in Coimbatore. Branding, social media, advertising and print.</p>
         <a className="button" href="#work">See my work</a>
@@ -39,7 +39,7 @@ function Strip() {
 function About() {
   return (
     <section className="about" id="about">
-      <div className="about-photo"><img src={about} width="1000" height="1000" alt="Vetrivel in a black shirt" /></div>
+      <div className="about-photo"><img src={about} width="1095" height="1436" alt="Vetrivel in a navy blazer and white shirt" /></div>
       <h2>I turn ideas into designs people stop for.</h2>
       <p>
         I enjoy taking what a business wants to say and making it something its audience
@@ -144,22 +144,6 @@ function Tools() {
   )
 }
 
-function Education() {
-  return (
-    <section className="education" id="education">
-      <h2>Education</h2>
-      <div className="step step-1">
-        <h3>HSC</h3>
-        <p><b>Higher Secondary</b>Government Boys Higher Secondary School, Krishnagiri</p>
-      </div>
-      <div className="step step-2">
-        <h3>BCA</h3>
-        <p><b>Bachelor of Computer Applications</b>KG College of Arts and Science, Coimbatore</p>
-      </div>
-    </section>
-  )
-}
-
 const needs = ['a poster', 'social media posts', 'a banner', 'a brochure', 'branding', 'something else']
 
 function Contact() {
@@ -239,7 +223,6 @@ export default function App() {
         </Work>
         <Experience />
         <Tools />
-        <Education />
         <Contact />
       </main>
       <Footer />
